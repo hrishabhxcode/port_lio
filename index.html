@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>~*~ Welcome To [User_Name]'s Cool Page! ~*~</title>
+    <style>
+        /* ==================================================================== */
+        /* == GLOBAL STYLES & RETRO DEFAULTS (Windows 95 / GeoCities Theme) == */
+        /* ==================================================================== */
+        
+        /* Global box-sizing for predictable layout */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Retro Palette */
+            --bg-page: #CCCC99;     
+            --bg-content: #C0C0C0;  
+            --color-link: #0000FF;  
+            --color-error: #FF0000; 
+            --color-success: #008000; 
+            --color-header: #0000FF;
+            --color-header-text: #FFFF00;
+            
+            /* Modern Palette Accents (Professional Cool) */
+            --modern-bg-main: #202020;
+            --modern-bg-card: #282828;
+            --modern-accent: #0A84FF;
+            --modern-text-light: #E0E0E0;
+            --modern-text-secondary: #B0B0B0;
+        }
+
+        .hidden { display: none; } 
+
+        /* --- BASE RETRO STYLES --- */
+        body {
+            background-color: var(--bg-page);
+            /* Placeholder for the tiled background GIF/image */
+            background-image: url('https://placehold.co/100x100/CCCC99/555?text=TILE');
+            font-family: 'Times New Roman', Times, serif;
+            color: #000000;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            transition: all 0.5s ease;
+        }
+
+        /* --- MAIN CONTAINER --- */
+        .main-container {
+            width: 95%;
+            max-width: 1200px;
+            margin: 15px 10px;
+            border: 4px groove #FFFFFF; 
+            background-color: var(--bg-content); 
+            box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.3);
+            transition: inherit;
+        }
+
+        /* --- HEADER --- */
+        .header-box {
+            background-color: var(--color-header); 
+            color: var(--color-header-text); 
+            text-align: center;
+            padding: 5px;
+            border-bottom: 2px solid #0000AA;
+            transition: inherit;
+        }
+        .header-box h1 {
+            font-size: clamp(20pt, 5vw, 36pt);
+            margin: 0; 
+            text-shadow: 2px 2px var(--color-error);
+            font-family: Impact, Arial Black, sans-serif;
+            transition: inherit;
+        }
+        .marquee-strip {
+            background-color: var(--color-header-text); 
+            padding: 2px;
+            transition: inherit;
+        }
+
+        /* --- CONTENT WRAPPER (Responsive Grid) --- */
+        .content-wrapper {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            transition: inherit;
+        }
+        @media (max-width: 768px) {
+            .content-wrapper {
+                grid-template-columns: 1fr; 
+            }
+            .sidebar-area {
+                border-bottom: 3px ridge #FFFFFF !important;
+                border-right: none !important;
+            }
+        }
+        
+        /* --- SIDEBAR --- */
+        .sidebar-area {
+            background-color: #DDDDDD; 
+            padding: 10px;
+            border-right: 3px ridge #FFFFFF; 
+            transition: inherit;
+        }
+        .sidebar-link {
+            text-decoration: none;
+            color: var(--color-link);
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+            transition: inherit;
+        }
+        .sidebar-link:hover {
+            color: #FF00FF;
+        }
+
+        /* --- MAIN CONTENT --- */
+        .main-content {
+            padding: 15px;
+        }
+        .main-content h2 {
+            color: var(--color-header); 
+            border-bottom: 2px solid var(--color-error);
+            margin-top: 20px;
+            font-family: Impact, sans-serif;
+            transition: inherit;
+        }
+        /* RETRO SKILLS SECTION HEADER COLOR CHANGE (Purple/Magenta) */
+        #skills h2 {
+            color: #800080; 
+        }
+        .main-content p, .main-content ul, .main-content li {
+            font-size: clamp(10pt, 2vw, 12pt);
+            transition: inherit;
+        }
+
+        /* --- RETRO ELEMENTS --- */
+        .retro-button {
+            padding: 3px 6px;
+            border-style: outset; 
+            border-width: 3px;
+            border-color: #FFFFFF #808080 #808080 #FFFFFF;
+            background-color: #C0C0C0;
+            font-size: 10pt;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 5px;
+            margin-bottom: 5px;
+            transition: inherit;
+        }
+        .retro-input-white {
+            border: 2px inset #000000;
+            background-color: #FFFFFF;
+            color: #000000;
+            font-family: 'Courier New', monospace;
+            padding: 3px;
+            width: 100%; /* Make inputs responsive in retro mode */
+            box-sizing: border-box; 
+            transition: inherit;
+        }
+        
+        .project-tile {
+            text-align: center;
+            border: 1px dashed #FF0000;
+            padding: 5px;
+            transition: inherit;
+        }
+        .lo-res-thumb {
+            width: 100%;
+            max-width: 150px;
+            height: auto;
+            border: 5px double #0000FF;
+            image-rendering: pixelated;
+        }
+
+        /* --- MOUSE TRAIL & BLINK --- */
+        #mouse-trail {
+            position: absolute;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 5;
+        }
+        blink {
+            animation: blinker 1s steps(1, start) infinite;
+        }
+        @keyframes blinker {
+            50% { opacity: 0; }
+        }
+
+        /* =================================================================== */
+        /* == MODERN UI MODE OVERRIDES (.modern-mode) (Professional Dark UI) == */
+        /* =================================================================== */
+        
+        .modern-mode {
+            background-color: #181818; 
+            background-image: none;
+            font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+            color: var(--modern-text-light); 
+        }
+        
+        .modern-mode .main-container {
+            margin: 40px 10px;
+            border: none;
+            border-radius: 12px;
+            background-color: var(--modern-bg-main); 
+            /* Subtle border glow for coolness */
+            box-shadow: 0 0 0 1px #333, 0 8px 25px rgba(0, 0, 0, 0.6); 
+            max-width: 1000px;
+        }
+
+        /* Header Cleanup */
+        .modern-mode .header-box {
+            background: var(--modern-accent); 
+            color: #FFFFFF;
+            border-radius: 12px 12px 0 0;
+            padding: 20px;
+        }
+        .modern-mode .header-box h1 {
+            text-shadow: none;
+            font-family: 'Inter', sans-serif;
+            font-weight: 800;
+            font-size: 2.2rem;
+        }
+        
+        /* Sidebar Cleanup (Card Look) */
+        .modern-mode .sidebar-area {
+            background-color: var(--modern-bg-card); 
+            border-right: 1px solid #333;
+            border-radius: 0 0 0 12px;
+        }
+        .modern-mode .sidebar-area h3 {
+            color: var(--modern-accent); 
+        }
+        .modern-mode .sidebar-link {
+            color: var(--modern-text-secondary);
+        }
+        .modern-mode .sidebar-link:hover {
+            color: #FFFFFF;
+            border-left-color: var(--modern-accent);
+        }
+
+        /* Main Content Cleanup */
+        .modern-mode .main-content h2 {
+            color: var(--modern-text-light);
+            border-bottom: 2px solid #444;
+            font-size: 1.8rem; /* Slightly larger header */
+        }
+        .modern-mode .main-content p,
+        .modern-mode .main-content li {
+            color: var(--modern-text-secondary);
+        }
+        
+        /* --- MODERN SKILLS TAGS (New Sleek Look) --- */
+        .modern-mode #skills-container {
+            border: none !important;
+            padding: 0 !important;
+            background-color: transparent !important;
+        }
+        .modern-mode .skill-category {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: var(--modern-bg-card);
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        .modern-mode .category-title {
+            color: var(--modern-accent);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #444;
+            padding-bottom: 5px;
+        }
+        .modern-mode .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .modern-mode .skill-tag {
+            background-color: var(--modern-accent);
+            color: #FFFFFF;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background-color 0.2s;
+        }
+        .modern-mode .skill-tag:hover {
+            background-color: #0060C0;
+            cursor: default;
+        }
+        
+        /* Code Display Styling */
+        .modern-mode .code-title, .modern-mode #code-output-container h4 {
+            color: var(--modern-accent);
+        }
+        .modern-mode #language-tabs {
+            border-bottom: 1px solid #444;
+        }
+        .modern-mode .code-tab.active {
+            background-color: var(--modern-accent); 
+        }
+        
+        /* --- MODERN SOCIAL BUTTONS --- */
+        .modern-mode #social-link-container {
+            border: none;
+            background-color: transparent;
+            padding: 0;
+            text-align: left; /* Align buttons left in modern mode */
+        }
+        .modern-mode .social-button-modern {
+            /* Override retro styles */
+            border-style: solid !important; 
+            border-width: 1px !important;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            
+            /* Base sizing and alignment */
+            width: 200px; 
+            margin-right: 15px;
+            margin-bottom: 15px;
+            text-align: left;
+            padding: 10px 15px;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modern-mode .github-btn {
+            background-color: #333;
+            color: #fff;
+            border-color: #555;
+        }
+        .modern-mode .github-btn:hover {
+            background-color: #0A84FF; /* Blue highlight */
+            color: #fff;
+            border-color: #0A84FF;
+        }
+
+        .modern-mode .instagram-btn {
+            background-color: #C13584;
+            color: #fff;
+            border-color: #C13584;
+        }
+        .modern-mode .instagram-btn:hover {
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); /* Subtle gradient hover */
+            box-shadow: 0 0 10px rgba(193, 53, 132, 0.7);
+            border-color: #cc2366;
+        }
+
+        .modern-mode .social-button-modern .social-icon {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+
+        /* --- PROJECT SECTION GLASS TILE UI --- */
+        .modern-mode #project-gallery {
+            /* Enable subtle background pattern for better glass effect */
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 10px 0;
+        }
+
+        .modern-mode .project-tile {
+            /* === Glass Tile Effect Foundation === */
+            background-color: rgba(40, 40, 40, 0.4); /* Semi-transparent base */
+            backdrop-filter: blur(10px); /* Key Glassmorphism effect */
+            -webkit-backdrop-filter: blur(10px); /* Safari support */
+            border: 1px solid rgba(255, 255, 255, 0.05); /* Very subtle light edge */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4); /* Depth */
+            border-radius: 12px; 
+            text-align: left; 
+            padding: 15px; 
+            transition: all 0.3s ease-out;
+            text-decoration: none; /* Ensure link remains clean */
+        }
+        
+        .modern-mode .project-tile:hover {
+            background-color: rgba(40, 40, 40, 0.6);
+            box-shadow: 0 4px 20px rgba(10, 132, 255, 0.4); /* Accent shadow on hover */
+            transform: translateY(-3px);
+        }
+
+        .modern-mode .project-tile .tile-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--modern-text-light);
+            margin-bottom: 5px;
+            margin-top: 10px;
+        }
+        
+        .modern-mode .lo-res-thumb {
+            width: 100%;
+            max-width: 100%; 
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border: none !important;
+        }
+
+        /* Footer Cleanup */
+        .modern-mode .footer-note {
+            background-color: var(--modern-bg-card);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 🔊 MIDI MUSIC PLAYER & STYLE TOGGLE BUTTONS -->
+    <div style="position: fixed; top: 10px; right: 10px; z-index: 1000; display: flex; gap: 10px;">
+        <button id="music-toggle" class="retro-button" style="background-color: #FF00FF;">MIDI ON/OFF</button>
+        <button id="style-toggle" class="retro-button" style="background-color: #4CAF50; color: #FFFFFF;">SWITCH TO MODERN UI</button>
+    </div>
+    
+    <!-- TODO: Replace with actual audio file. Removed placeholder source to fix console error. -->
+    <audio id="retro-audio" loop controls style="display: none;">
+        <!-- <source src="uplifting_90s_tune.mp3" type="audio/mpeg"> -->
+    </audio>
+    
+    <div class="main-container">
+
+        <!-- HEADER BANNER & MARQUEE -->
+        <div class="header-box">
+            <h1>
+                <span style="font-family: Impact;">[User_Name]'S</span> <blink>AWESOME</blink> <span style="color: #00FF00;">HOME PAGE!</span>
+            </h1>
+        </div>
+        <div class="marquee-strip">
+            <p id="marquee-text" class="marquee" style="color: #FF0000; margin: 0; white-space: nowrap; overflow: hidden;">** NEW WEBSITE UNDER CONSTRUCTION! PLEASE PARDON THE PIXELS! **</p>
+        </div>
+
+        <!-- MAIN LAYOUT: SIDEBAR + CONTENT -->
+        <div class="content-wrapper">
+            
+            <!-- LEFT SIDEBAR: NAVIGATION & FEATURE OVERLOAD -->
+            <div class="sidebar-area">
+                <h3 style="color: var(--color-success); margin-top: 0;">NAVIGATION</h3>
+                <p><img src="https://placehold.co/15x15/00FF00/000?text=%3E" width="15" alt=">" /> <a href="#" onclick="scrollToSection('about'); return false;" class="sidebar-link">About Me</a></p>
+                <p><img src="https://placehold.co/15x15/FFFF00/000?text=🎓" width="15" alt="🎓"/> <a href="#" onclick="scrollToSection('education'); return false;" class="sidebar-link">Education</a></p>
+                <p><img src="https://placehold.co/15x15/FF0000/000?text=★" width="15" alt="*"/> <a href="#" onclick="scrollToSection('projects'); return false;" class="sidebar-link">My Projects</a></p>
+                <p><img src="https://placehold.co/15x15/00FFFF/000?text=⚙" width="15" alt="⚙"/> <a href="#" onclick="scrollToSection('skills'); return false;" class="sidebar-link">Skills</a></p>
+                <p><img src="https://placehold.co/15x15/FF00FF/000?text=@" width="15" alt="@"/> <a href="#" onclick="scrollToSection('social-links'); return false;" class="sidebar-link">Connect</a></p>
+                <p><img src="https://placehold.co/15x15/FF00FF/000?text=@" width="15" alt="@"/> <a href="#" onclick="scrollToSection('contact'); return false;" class="sidebar-link">Guestbook</a></p>
+                <hr style="border-top: 1px dashed #000000;">
+
+                <h3 style="color: #800080;">FEATURES</h3>
+                <button id="trail-toggle" class="retro-button">TOGGLE CURSOR TRAIL</button>
+                <hr style="border-top: 1px dashed #000000;">
+
+                <h3 style="color: #FF8800;">BROWSER INFO</h3>
+                <img src="https://placehold.co/100x40/C0C0C0/000?text=IE+4.0" width="100" alt="Best Viewed with IE/Netscape">
+                <div id="browser-info" style="font-size: 8pt; color: #333333; margin-top: 5px;"></div>
+            </div>
+
+            <!-- MAIN CONTENT AREA -->
+            <div class="main-content">
+                
+                <!-- ABOUT ME -->
+                <div id="about">
+                    <h2>About The Webmaster <img src="https://placehold.co/30x30/C0C0C0/808080?text=WORK" alt="Under Construction" style="float: right;"></h2>
+                    <p style="font-size: 14pt;">Hey there! I'm a developer who likes **HTML**, **JavaScript**, and making things look like they are from 1998. Enjoy the visit! This page was hand-coded on a 486 running Windows 95!</p>
+                    
+                    <!-- Retro Terminal (Default visibility in Retro mode) -->
+                    <div id="retro-terminal" style="border: 2px dashed var(--color-success); padding: 10px; margin-top: 15px;">
+                        <h3 style="color: var(--color-success); margin-top: 0;">TERMINAL CONSOLE:</h3>
+                        <pre id="typing-box" style="font-family: 'Courier New', monospace; background-color: #000000; color: #FFFFFF; padding: 5px; min-height: 50px; overflow-x: auto;"></pre>
+                    </div>
+                    
+                    <!-- New Feature: Modern Code Display (Initially hidden) -->
+                    <div id="code-details-modern" class="hidden" style="margin-top: 20px;">
+                        <h3 class="code-title">Show My Details Code:</h3>
+                        <div id="language-tabs">
+                            <!-- Tabs added by JS -->
+                        </div>
+                        <pre id="code-display" class="code-container"></pre>
+
+                        <!-- Code Output Display -->
+                        <div id="code-output-container">
+                            <h4>&#x25B8; Code Output:</h4>
+                            <pre id="output-display" class="code-container"></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EDUCATION QUALIFICATIONS -->
+                <div id="education">
+                    <h2>🎓 Education & Qualifications</h2>
+                    <p style="font-weight: bold; color: #800080;">1998 - 2002: University of Geocities</p>
+                    <ul style="list-style: square; margin-left: 20px;">
+                        <li>B.Tech. in Electronics and Communication Engineering</li>
+                        <li>Thesis: The Optimal Blink Rate for Hyperlink Conversion</li>
+                        <li>Gained mastery in table-based layout architecture.</li>
+                    </ul>
+                    <p style="font-weight: bold; color: #800080;">2020 - Present: School of Modern Web Tech</p>
+                    <ul style="list-style: square; margin-left: 20px;">
+                        <li>Learned JavaScript ES6+, CSS Grid, and Responsive Design (Reluctantly).</li>
+                    </ul>
+                </div>
+                
+                <!-- SKILLS BLOCK (Retro Table is still used, but modern mode overrides with tags) -->
+                <div id="skills">
+                    <h2>⚙ Skills</h2>
+                    <div id="skills-container" style="border: 2px ridge #FFFFFF; padding: 10px; background-color: #DDDDDD;">
+                        <!-- This table structure is used in RETRO mode -->
+                        <table width="100%" border="1" cellpadding="5" style="border-collapse: collapse; background-color: #EEEEEE;">
+                            <tr>
+                                <td style="font-weight: bold; color: var(--color-header);">Languages</td>
+                                <td>JavaScript, Python, C++, Go, Rust (mostly for making simple consoles)</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold; color: var(--color-header);">Frontend</td>
+                                <td>HTML4/5, CSS, Responsive Design, React (Reluctantly)</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold; color: var(--color-header);">Software/Tools</td>
+                                <td>Microsoft Paint, Notepad, Macromedia Dreamweaver (trial)</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold; color: var(--color-header);">Hobbies</td>
+                                <td>Building scale models, collecting floppy disks, waiting for downloads.</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- PROJECTS -->
+                <div id="projects">
+                    <h2>★ My Awesome Projects</h2>
+                    <p style="font-weight: bold; color: var(--color-error); text-align: center;">Click the lo-res image to see the high-res, modern details!</p>
+                    <div id="project-gallery" class="project-grid">
+                        <!-- Project Tiles added by JS -->
+                    </div>
+                </div>
+
+                <!-- NEW SOCIAL LINKS SECTION -->
+                <div id="social-links">
+                    <h2>🔗 Connect with Me</h2>
+                    <div id="social-link-container" style="border: 2px ridge #FFFFFF; padding: 10px; background-color: #DDDDDD; text-align: center;">
+                        <p style="font-weight: bold;">
+                            <a href="https://github.com/hrishabhxcode" target="_blank" class="retro-button social-button-modern github-btn" style="background-color: #333333; color: #FFFFFF; text-decoration: none;">
+                                <span class="social-icon">&#x1F4BB;</span> GitHub Profile
+                            </a>
+                            <a href="https://instagram.com/i_hrishabhr" target="_blank" class="retro-button social-button-modern instagram-btn" style="background-color: #C13584; color: #FFFFFF; text-decoration: none; margin-left: 20px;">
+                                <span class="social-icon">&#x1F4F8;</span> Instagram Page
+                            </a>
+                        </p>
+                    </div>
+                </div>
+
+
+                <!-- CONTACT/GUESTBOOK -->
+                <div id="contact">
+                    <h2>Sign My Guestbook <img src="https://placehold.co/30x30/C0C0C0/000?text=✍" alt="Guestbook" style="float: right;"></h2>
+                    <form id="guestbook-form" class="retro-form">
+                        <label for="name" style="font-weight: bold;">Name:</label>
+                        <input type="text" id="name" name="name" class="retro-input-white" style="width: 200px;"><br><br>
+                        
+                        <label for="message" style="font-weight: bold;">Message:</label>
+                        <textarea id="message" name="message" class="retro-input-white" rows="4" style="width: 95%;"></textarea><br><br>
+                        
+                        <label for="captcha-word" style="font-weight: bold; color: var(--color-error);">Captcha: Type the phrase: <span style="text-decoration: underline;">DIALUP</span></label>
+                        <input type="text" id="captcha-word" class="retro-input-white" style="width: 150px;"><br><br>
+
+                        <button type="submit" class="retro-button" style="background-color: var(--color-success); color: #FFFFFF;">SUBMIT ENTRY</button>
+                        <p id="form-feedback" style="font-weight: bold; margin-top: 10px;"></p>
+                    </form>
+                </div>
+                
+            </div>
+            
+        </div>
+
+        <!-- FOOTER: HIT COUNTER & WEB RINGS -->
+        <div style="text-align: center; padding: 10px; background-color: #DDDDDD; border-top: 3px ridge #FFFFFF;" class="footer-note">
+            <p>You Are Visitor Number:</p>
+            <div id="hit-counter" style="display: inline-block; padding: 5px 10px; background-color: #FFFFFF; border: 2px inset #000000; font-size: 18pt; color: var(--color-error);">000001</div>
+            <p style="margin-top: 15px;">
+                <img src="https://placehold.co/60x30/C0C0C0/000?text=RING" alt="Web Ring" width="60" />
+                This page is a proud member of the <span style="font-weight: bold; color: #800080;">Retro Web Ring!</span>
+            </p>
+        </div>
+
+    </div>
+    
+    <!-- LIGHTBOX/MODAL (The Modern Feature) -->
+    <div id="project-modal" class="modern-lightbox hidden">
+        <div class="modern-content">
+            <h1 id="modal-title" style="color: #008000; font-family: Arial;">PROJECT TITLE</h1>
+            <img id="modal-image" src="" alt="Project Screenshot" class="modern-image">
+            <p id="modal-description" style="color: #BBBBBB;"></p>
+            <a href="#" class="close-button" onclick="hideProjectDetails(); return false;" style="color: #FF0000; border: 1px dashed;">[X] CLOSE WINDOW</a>
+        </div>
+    </div>
+
+    <canvas id="mouse-trail"></canvas>
+    <script>
+        // ====================================================================
+        // == PRODUCTION DATA STRUCTURES (TODO: Replace all placeholder data) ==
+        // ====================================================================
+
+        const typingText = "C:\\> Initializing website components...\nC:\\> Loading 28.8k baud modem sound...\nC:\\> Gained access to main directory...\nC:\\> Learning new programming languages...\nC:\\> Optimizing HTML tags... DONE.\nC:\\> Waiting for user interaction...";
+        
+        const projectsData = {
+            // TODO: Use real image paths or high-res placeholders
+            1: { title: "GeoCities Revival", desc: "A pure semantic HTML/CSS Grid project disguised as a chaotic 90s webpage. All images are intentionally dithered for low-fidelity nostalgia.", img: "https://placehold.co/600x400/0A84FF/FFFFFF?text=Modern+GeoCities+View" },
+            2: { title: "Custom Cursor Library", desc: "A modern JS library to easily create custom cursors and trails, bringing back a fun '90s website trend. It's truly a waste of bandwidth!", img: "https://placehold.co/600x400/0A84FF/FFFFFF?text=High+Res+Cursor+Demo" },
+            3: { title: "DOS Terminal UI", desc: "A fully functional console interface built entirely in JavaScript for navigating a modern web application.", img: "https://placehold.co/600x400/0A84FF/FFFFFF?text=Terminal+Screen" }
+        };
+
+        // NEW: Data structure for modern skills tags
+        const modernSkillsData = {
+            'Languages': ['JavaScript', 'Python', 'C++', 'Go', 'Rust', 'SQL'],
+            'Frontend': ['HTML5', 'CSS3', 'Responsive Design', 'React', 'Tailwind CSS', 'Accessibility'],
+            'Software/Tools': ['Git', 'VS Code', 'Docker', 'AWS', 'Netlify', 'Photoshop'],
+            'Hobbies': ['Scale Models', 'Floppy Disks', 'Retro Gaming', '3D Printing'],
+        };
+
+        // TODO: Replace all instances of '[User Name]'
+        const codeSnippets = {
+            'JS': `
+const userDetails = {
+    name: "[User Name]",
+    role: "Full Stack Time Traveler",
+    skills: ["JS", "React", "Python", "C++"],
+    status: "Looking for exciting challenges"
+};
+
+console.log(JSON.stringify(userDetails, null, 2));
+`,
+            'Python': `
+# Class details for [User Name]
+class PortfolioUser:
+    def __init__(self):
+        self.name = "[User Name]"
+        self.role = "Full Stack Time Traveler"
+        self.skills = ["JS", "React", "Python", "C++"]
+        self.status = "Looking for exciting challenges"
+
+user = PortfolioUser()
+print(user.__dict__)
+`,
+            'C++': `
+#include <iostream>
+#include <string>
+
+// Simulating a data structure
+struct UserDetails {
+    std::string name = "[User Name]";
+    std::string role = "Full Stack Time Traveler";
+};
+
+int main() {
+    UserDetails user;
+    std::cout << "Name: " << user.name << std::endl;
+    std::cout << "Role: " << user.role << std::endl;
+    return 0;
+}
+`,
+            'C': `
+#include <stdio.h>
+
+void show_details() {
+    printf("Name: [User Name]\\n");
+    printf("Role: Full Stack Time Traveler\\n");
+    printf("Status: Looking for exciting challenges\\n");
+}
+
+int main() {
+    show_details();
+    return 0;
+}
+`,
+            'Go': `
+package main
+
+import "fmt"
+
+type User struct {
+    Name string
+    Role string
+}
+
+func main() {
+    user := User{
+        Name: "[User Name]",
+        Role: "Full Stack Time Traveler",
+    }
+    fmt.Printf("User: %+v\\n", user)
+}
+`,
+            'Rust': `
+struct User {
+    name: String,
+    role: String,
+}
+
+fn main() {
+    let user = User {
+        name: String::from("[User Name]"),
+        role: String::from("Full Stack Time Traveler"),
+    };
+    println!("Name: {}", user.name);
+    println!("Role: {}", user.role);
+}
+`,
+            // Helper function to return simulated output for the modern UI
+            getCodeOutput: function(lang) {
+                const userName = "[User Name]"; // Maintain consistency
+                const userRole = "Full Stack Time Traveler";
+
+                switch(lang) {
+                    case 'JS':
+                        return `{
+  "name": "${userName}",
+  "role": "${userRole}",
+  "status": "Looking for exciting challenges"
+}`;
+                    case 'Python':
+                        return `{'name': '${userName}', 'role': '${userRole}', 'status': 'Looking for exciting challenges'}`;
+                    case 'C++':
+                        return `Name: ${userName}\nRole: ${userRole}`;
+                    case 'C':
+                        return `Name: ${userName}\nRole: ${userRole}\nStatus: Looking for exciting challenges`;
+                    case 'Go':
+                        return `User: {Name:${userName} Role:${userRole}}`;
+                    case 'Rust':
+                        return `Name: ${userName}\nRole: ${userRole}`;
+                    default:
+                        return "Output not available for this language.";
+                }
+            }
+        };
+
+        let typeIndex = 0;
+        let trailActive = true;
+        let typingTimeoutId = null; 
+
+        // --- CORE FUNCTIONS ---
+
+        // 1. TYPING EFFECT (Retro Terminal)
+        function typeEffect() {
+            const box = document.getElementById('typing-box');
+            if (typeIndex < typingText.length) {
+                box.textContent += typingText.charAt(typeIndex);
+                typeIndex++;
+                const delay = typingText.charAt(typeIndex) === '\n' ? 500 : 30;
+                typingTimeoutId = setTimeout(typeEffect, delay);
+            }
+        }
+
+        // 2. HIT COUNTER
+        function updateHitCounter() {
+            let hits = localStorage.getItem('retro-hits');
+            hits = (hits === null) ? 1 : parseInt(hits) + 1;
+            localStorage.setItem('retro-hits', hits);
+            
+            const hitCounterElement = document.getElementById('hit-counter');
+            if (hitCounterElement) {
+                 hitCounterElement.textContent = String(hits).padStart(6, '0');
+            }
+        }
+
+        // 3. BROWSER INFO 
+        function displayBrowserInfo() {
+            const infoElement = document.getElementById('browser-info');
+            if (infoElement) {
+                infoElement.innerHTML = `
+                    <p>Browser: ${navigator.appName}</p>
+                    <p>OS: ${navigator.platform}</p>
+                    <p>Screen: ${window.screen.width}x${window.screen.height}</p>
+                `;
+            }
+        }
+        
+        // 4. SCROLL TO SECTION (Smooth scroll for responsive navigation)
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // 5. AUDIO TOGGLE
+        document.getElementById('music-toggle').addEventListener('click', () => {
+            const audio = document.getElementById('retro-audio');
+            const button = document.getElementById('music-toggle');
+            if (audio.paused) {
+                audio.play().then(() => {
+                    button.textContent = 'MIDI OFF';
+                }).catch((e) => {
+                    console.error("Audio autoplay blocked or no source loaded:", e);
+                    button.textContent = 'ERROR (No Source)';
+                    setTimeout(() => button.textContent = 'MIDI ON', 2000); 
+                });
+            } else {
+                audio.pause();
+                button.textContent = 'MIDI ON';
+            }
+        });
+
+        // 6. GUESTBOOK CAPTCHA (Frontend-only validation)
+        document.getElementById('guestbook-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const captcha = document.getElementById('captcha-word').value.trim();
+            const feedback = document.getElementById('form-feedback');
+            
+            if (captcha.toUpperCase() === 'DIALUP') {
+                feedback.textContent = '***ENTRY SUBMITTED! THANK YOU!***';
+                feedback.style.color = 'var(--color-success)';
+                this.reset();
+            } else {
+                feedback.textContent = '!!!ACCESS DENIED!!! CAPTCHA ERROR.';
+                feedback.style.color = 'var(--color-error)';
+            }
+        });
+
+        // 7. PROJECT GALLERY & LIGHTBOX
+        function populateProjects() {
+            const gallery = document.getElementById('project-gallery');
+            if (!gallery) return;
+
+            gallery.innerHTML = Object.keys(projectsData).map(id => `
+                <a href="#" class="project-tile" onclick="showProjectDetails(${id}); return false;">
+                    <img src="https://placehold.co/150x100/DDDDDD/000000?text=PROJ+${id}" alt="${projectsData[id].title} Preview" class="lo-res-thumb">
+                    <p class="tile-title">${projectsData[id].title}</p>
+                </a>
+            `).join('');
+        }
+        
+        function showProjectDetails(id) {
+            const data = projectsData[id];
+            const modal = document.getElementById('project-modal');
+            if (!modal || !data) return;
+
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-description').textContent = data.desc;
+            document.getElementById('modal-image').src = data.img;
+            
+            modal.classList.remove('hidden');
+        }
+
+        function hideProjectDetails() {
+            document.getElementById('project-modal').classList.add('hidden');
+        }
+
+        // 8. RENDER SKILLS SECTION BASED ON MODE
+        function renderSkills(isModern) {
+            const container = document.getElementById('skills-container');
+            if (!container) return;
+
+            if (isModern) {
+                // Render modern tags
+                container.innerHTML = Object.keys(modernSkillsData).map(category => `
+                    <div class="skill-category">
+                        <h4 class="category-title">${category}</h4>
+                        <div class="skill-tags">
+                            ${modernSkillsData[category].map(skill => `<span class="skill-tag">${skill}</span>`).join('')}
+                        </div>
+                    </div>
+                `).join('');
+                
+                container.style.display = 'block'; // Ensure the container is visible
+            } else {
+                // Render retro table (using the pre-existing HTML structure)
+                container.innerHTML = `
+                    <table width="100%" border="1" cellpadding="5" style="border-collapse: collapse; background-color: #EEEEEE;">
+                        <tr><td style="font-weight: bold; color: var(--color-header);">Languages</td><td>${modernSkillsData['Languages'].join(', ')}</td></tr>
+                        <tr><td style="font-weight: bold; color: var(--color-header);">Frontend</td><td>${modernSkillsData['Frontend'].join(', ')}</td></tr>
+                        <tr><td style="font-weight: bold; color: var(--color-header);">Software/Tools</td><td>${modernSkillsData['Software/Tools'].join(', ')}</td></tr>
+                        <tr><td style="font-weight: bold; color: var(--color-header);">Hobbies</td><td>${modernSkillsData['Hobbies'].join(', ')}</td></tr>
+                    </table>
+                `;
+            }
+        }
+        
+        // 9. MODERN CODE FEATURE FUNCTIONS
+        function renderLanguageTabs() {
+            const tabsContainer = document.getElementById('language-tabs');
+            if (!tabsContainer) return;
+            
+            const languages = Object.keys(codeSnippets).filter(key => key !== 'getCodeOutput');
+
+            tabsContainer.innerHTML = ''; 
+            languages.forEach(lang => {
+                const button = document.createElement('button');
+                button.className = 'code-tab';
+                button.textContent = lang;
+                button.setAttribute('data-lang', lang);
+                button.onclick = () => showMyDetails(lang); 
+                tabsContainer.appendChild(button);
+            });
+
+            if (languages.length > 0) {
+                showMyDetails(languages[0]);
+            }
+        }
+
+        function showMyDetails(lang) {
+            const codeDisplay = document.getElementById('code-display');
+            const outputDisplay = document.getElementById('output-display');
+            const tabs = document.querySelectorAll('.code-tab');
+
+            if (!codeDisplay || !outputDisplay) return;
+
+            tabs.forEach(tab => {
+                if (tab.getAttribute('data-lang') === lang) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+
+            codeDisplay.textContent = codeSnippets[lang] ? codeSnippets[lang].trim() : 'Code snippet unavailable.';
+            outputDisplay.textContent = codeSnippets.getCodeOutput(lang).trim();
+        }
+
+
+        // 10. MOUSE TRAIL EFFECT
+        const canvas = document.getElementById('mouse-trail');
+        const ctx = canvas.getContext('2d');
+        let points = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        window.addEventListener('mousemove', (e) => {
+            if (trailActive) {
+                const color = Math.random() > 0.5 ? '#FF00FF' : '#FFFF00'; 
+                points.push({ x: e.clientX, y: e.clientY, size: 5, color: color });
+            }
+        });
+
+        function drawTrail() {
+            if (trailActive && !document.body.classList.contains('modern-mode')) {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < points.length; i++) {
+                    const p = points[i];
+                    ctx.fillStyle = p.color;
+                    ctx.globalAlpha = p.size / 5; 
+                    ctx.fillRect(p.x, p.y, p.size, p.size);
+                    p.size *= 0.85;
+                }
+                points = points.filter(p => p.size > 0.3);
+            } else {
+                ctx.clearRect(0, 0, canvas.width, canvas.height); 
+            }
+            requestAnimationFrame(drawTrail);
+        }
+
+        document.getElementById('trail-toggle').addEventListener('click', () => {
+            trailActive = !trailActive;
+            document.getElementById('trail-toggle').textContent = trailActive ? 'DISABLE CURSOR TRAIL' : 'ENABLE CURSOR TRAIL';
+        });
+
+        // 11. STYLE TOGGLE
+        function toggleStyle() {
+            const body = document.body;
+            const button = document.getElementById('style-toggle');
+            const isModern = body.classList.toggle('modern-mode');
+            
+            const retroTerminal = document.getElementById('retro-terminal');
+            const modernCodeDetails = document.getElementById('code-details-modern');
+            
+            if (isModern) {
+                // Switch to Modern
+                if (retroTerminal) retroTerminal.classList.add('hidden');
+                if (modernCodeDetails) modernCodeDetails.classList.remove('hidden');
+                
+                button.textContent = 'SWITCH TO RETRO VIEW';
+                button.style.backgroundColor = 'var(--modern-accent)';
+                trailActive = false; 
+            } else {
+                // Switch to Retro
+                if (retroTerminal) retroTerminal.classList.remove('hidden');
+                if (modernCodeDetails) modernCodeDetails.classList.add('hidden');
+                
+                button.textContent = 'SWITCH TO MODERN UI';
+                button.style.backgroundColor = '#4CAF50';
+                trailActive = true; 
+            }
+            
+            // Re-render skills to match current mode's visual style
+            renderSkills(isModern);
+
+            // Cleanup: stop old typing animation if switching modes
+            if (typingTimeoutId) {
+                clearTimeout(typingTimeoutId);
+                typingTimeoutId = null;
+            }
+
+            // Other feature toggles
+            document.getElementById('mouse-trail').classList.toggle('hidden', isModern);
+            document.getElementById('music-toggle').style.display = isModern ? 'none' : 'block';
+            
+            const marqueeStrip = document.querySelector('.marquee-strip');
+            if (marqueeStrip) marqueeStrip.style.display = isModern ? 'none' : 'block';
+        }
+        document.getElementById('style-toggle').addEventListener('click', toggleStyle);
+
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const isModernOnLoad = document.body.classList.contains('modern-mode');
+            updateHitCounter();
+            displayBrowserInfo();
+            typeEffect();
+            populateProjects();
+            renderLanguageTabs(); 
+            // Initialize skills display based on initial state
+            renderSkills(isModernOnLoad);
+            drawTrail();
+        });
+    </script>
+</body>
+</html>
